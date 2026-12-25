@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "SOL • Trợ lý văn bản",
+  "version": "1.1.0",
+  "description": "Tiện ích chat văn bản miễn phí do Long Ngo phát triển. Nhà cung cấp API có thể tính phí.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api-a6api.asia/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Mở SOL",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "open.js"
+  },
+  "options_page": "index.html",
+  "author": "Long Ngo",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

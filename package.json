@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "dev": "rspack serve -c rspack.config.ts",
-    "build": "rm -rf dist && NODE_ENV=production rspack build -c rspack.config.ts",
+    "build": "rm -rf dist && NODE_ENV=production rspack build -c rspack.config.ts && cp index.html dist/sol.html && cp SOL-Chrome-1.1.0.zip dist/ && mkdir -p dist/SOL && cp SOL/icon128.png dist/SOL/",
     "type": "tsc -p tsconfig.json",
     "lint": "oxlint src rspack.config.ts",
     "format": "oxfmt --write ."
