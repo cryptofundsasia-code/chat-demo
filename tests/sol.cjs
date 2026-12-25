@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('fs')
 const nodes={}
-function node(){return {value:'',classList:{remove(){},add(){}},append(){},replaceChildren(){},addEventListener(){},showModal(){},close(){},focus(){},reportValidity(){return true}}}
+function node(){return {value:'',children:[],classList:{remove(){},add(){}},append(x){this.children.push(x)},replaceChildren(){this.children=[]},addEventListener(){},showModal(){},close(){},focus(){},reportValidity(){return true}}}
 global.document={querySelector:s=>nodes[s]??=node(),createElement:node,querySelectorAll:()=>[]}
 function area(){return {data:{},async get(){return this.data},async set(o){Object.assign(this.data,structuredClone(o))},async remove(k){delete this.data[k]}}}
 global.chrome={storage:{local:area(),session:area()},permissions:{request:async()=>true}}
@@ -16,6 +16,7 @@ async function checks(){
  assert.equal(opt.redirect,'error')
  const body=JSON.parse(opt.body)
  assert.equal(body.model,'gpt-6.2-sol')
+ if(mode==='checkin')return Response.json({error:{code:'free_token_checkin_required',message:'今天还没有打卡'}},{status:403})
  if(mode==='json'){
  assert.equal(body.stream,undefined)
  return Response.json({choices:[{message:{content:'OK'}}],usage:{total_tokens:9}})
@@ -42,6 +43,21 @@ async function checks(){
  assert.match(denial.message,/model-a/);assert.doesNotMatch(denial.message,/dummy-test/);assert.match(denial.message,/Khóa Free/)
  assert.match((await apiError(new Response("<html>",{status:403}))).message,/JSON/)
  assert.equal(usage.tries,4);assert.equal(usage.ok,3)
+ mode='checkin'
+ await save(true)
+ assert.match($('output').textContent,/điểm danh hôm nay/)
+ assert.equal($('output').children.at(-1).href,'https://a6api.ai/')
+ input.value='xin chào';submit()
+ while(busy)await new Promise(r=>setTimeout(r,1))
+ assert.equal(usage.tries,6)
+ assert.equal(current.items.at(-1).content,'xin chào')
+ const retryButton=article.children.at(-1)
+ assert.match(retryButton.textContent,/Đã điểm danh/)
+ mode='json';retryButton.onclick()
+ while(busy)await new Promise(r=>setTimeout(r,1))
+ assert.equal(current.items.at(-1).content,'OK')
+ assert.equal(current.items.filter(m=>m.content==='xin chào').length,1)
+ assert.equal(usage.tries,7)
  $('#base').value='https://example.org/v1';$('#base').oninput()
  assert.equal($('#key').value,'')
  $('#key').value='new';await save(false);assert.equal(current,null)

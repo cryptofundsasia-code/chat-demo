@@ -30,6 +30,13 @@ function header(){
  $('#modelName').textContent=cfg.model
  $('#status').textContent=secret?'⚙ API · Đã nhập khóa':'⚙ Nhập khóa API'
 }
+function checkinLink(parent){
+ const a=el(parent,'a','Mở A6API để điểm danh ↗')
+ a.href='https://a6api.ai/'
+ a.target='_blank'
+ a.rel='noopener noreferrer'
+ a.style='display:block;margin:12px 0;font-weight:600;color:#2546b8'
+}
 function settings(){
  if(busy)return
  for(const f of fields) $('#'+f)[f==='stream'?'checked':'value']=f==='key'?secret:cfg[f]
@@ -62,7 +69,7 @@ async function save(test){
  out.textContent='Đang thử kết nối…'
  await run([{role:'user',content:'Reply OK'}],true)
  out.textContent='Kết nối thành công. Đã nhận văn bản từ API.'
- }catch(e){out.textContent=e.message;out.scrollIntoView?.({block:'nearest'})}
+ }catch(e){out.textContent=e.message;if(e.checkin)checkinLink(out);out.scrollIntoView?.({block:'nearest'})}
 }
 $('form').onsubmit=e=>{e.preventDefault();save(false)}
 $('#test').onclick=()=>save(true)
@@ -140,6 +147,10 @@ async function apiError(response){
  const clean=value=>String(value??'').replaceAll(secret||'\u0000','[ẩn]').replace(/Bearer\s+\S+|sk-[\w.-]+/gi,'[ẩn]').slice(0,360)
  const code=clean(err?.code||body?.code||err?.type)
  const message=clean(typeof err==='string'?err:err?.message||body?.message)
+ if(status===403 && cfg.base===home && /free_token_checkin_required/i.test(code+' '+message)){
+   const hint='HTTP 403 · free_token_checkin_required\nBạn cần điểm danh hôm nay. Đăng nhập A6API bằng tài khoản cấp khóa, mở “免费Token” (Token miễn phí) và chọn “打卡” (Điểm danh). Sau khi thành công, quay lại SOL và gửi lại một lần. Ngày mới bắt đầu lúc 23:00 giờ Việt Nam (00:00 Bắc Kinh).'
+   return Object.assign(new Error(hint),{status,checkin:true})
+ }
  const free=/free_token_model_not_free/i.test(code+' '+message)
  const tip={400:'Kiểm tra mô hình, độ dài hội thoại hoặc tắt SSE.',401:'Nhập lại khóa, không kèm Bearer.',403:'Máy chủ từ chối truy cập. Kiểm tra quyền của khóa và tài khoản trước khi gửi lại.',404:'Kiểm tra địa chỉ và mô hình.',429:'Kiểm tra hạn mức và chờ trước khi gửi lại.'}
  const lines=['HTTP '+status+(code?' · '+code:''),free?'Khóa Free không dùng được mô hình này. Trong Cấu hình API, chọn mã đang miễn phí theo danh sách của nhà cung cấp.':tip[status]||'Máy chủ từ chối yêu cầu.']
@@ -180,9 +191,13 @@ async function run(messages,test=false){
  }catch(e){
  const msg=controller.signal.aborted?(controller.signal.reason==='timeout'?'Hết thời gian chờ.':'Đã dừng.') :
  e instanceof TypeError?'Lỗi kết nối. Kiểm tra mạng, quyền truy cập và địa chỉ API.':e instanceof SyntaxError?'Phản hồi sai định dạng. Kiểm tra API.':e.message
- if(test)throw Error(msg)
+ if(test)throw e.checkin?e:Error(msg)
  target.textContent=(answer?answer+'\n':'')+msg
- if([400,401,403,404].includes(e.status)){
+ if(e.checkin){
+   $('#retry').hidden=true
+   checkinLink(article)
+   button(article,'Đã điểm danh · Gửi lại',()=>{if(!busy)submit(true)})
+ }else if([400,401,403,404].includes(e.status)){
    $('#retry').hidden=true
    button(article,'Mở cấu hình API',settings)
  }

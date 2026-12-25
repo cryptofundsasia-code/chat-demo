@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SOL • Trợ lý văn bản",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Tiện ích chat văn bản miễn phí do Long Ngo phát triển. Nhà cung cấp API có thể tính phí.",
   "permissions": [
     "storage"

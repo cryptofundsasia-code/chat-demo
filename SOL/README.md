@@ -1,4 +1,4 @@
-# SOL 1.1 · Tiện ích miễn phí do Long Ngo phát triển
+# SOL 1.1.1 · Tiện ích miễn phí do Long Ngo phát triển
 
 Giải nén ZIP vào thư mục cố định. Trên Chrome máy tính, mở chrome://extensions, bật Chế độ dành cho nhà phát triển, nhấn Tải tiện ích đã giải nén và chọn thư mục SOL chứa manifest.json. Ghim SOL và nhấn biểu tượng để mở trang chat. Không cần npm hay máy chủ riêng.
 
@@ -20,5 +20,7 @@ Thiết kế tham khảo https://github.com/cryptofundsasia-code/chat-demo. Bả
 ## Cập nhật và sửa lỗi 403
 
 Đóng tab SOL, giải nén đè các tệp vào đúng thư mục đã cài rồi nhấn Tải lại trong chrome://extensions. Mở lại SOL, nhập khóa và chọn Lưu và thử một lần. Mỗi lần thất bại cũng có thể trừ lượt thử.
+
+Nếu gặp `free_token_checkin_required`, đăng nhập [A6API](https://a6api.ai/) bằng tài khoản đã cấp khóa, mở 免费Token và chọn 打卡 (điểm danh). Sau khi thành công, chọn **Đã điểm danh · Gửi lại** trong chat hoặc **Lưu và thử** trong cấu hình. Ngày mới bắt đầu lúc 23:00 giờ Việt Nam. SOL không tự điểm danh hoặc tự gửi lại.
 
 Nếu có mã free_token_model_not_free, kiểm tra danh sách Free đang mở trong tài khoản A6API. Sao chép chính xác một mã đang được phép vào Mã mô hình, tắt SSE và thử lại. Nếu không còn chương trình nào, chờ nhà cung cấp mở lại. Nếu chỉ thấy 403 chung, kiểm tra quyền tài khoản với nhà cung cấp. Không gửi khóa hoặc ảnh có khóa khi yêu cầu hỗ trợ.

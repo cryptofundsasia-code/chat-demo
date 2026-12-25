@@ -1,6 +1,6 @@
 # SOL cho Chrome · Tiện ích miễn phí do Long Ngo phát triển
 
-[Tải SOL 1.1.0](https://github.com/cryptofundsasia-code/chat-demo/raw/refs/heads/main/SOL-Chrome-1.1.0.zip) · [Cài đặt, cấu hình API và xử lý 403](SOL/README.md)
+[Tải SOL 1.1.1](https://github.com/cryptofundsasia-code/chat-demo/raw/refs/heads/main/SOL-Chrome-1.1.1.zip) · [Cài đặt, cấu hình API và xử lý 403](SOL/README.md)
 
 Kiểm thử với Node.js 22 trở lên bằng `node tests/sol.cjs`. Tiện ích dùng khóa riêng của người dùng. Nhà cung cấp API có thể tính phí.
 
